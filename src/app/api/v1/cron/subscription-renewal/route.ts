@@ -6,9 +6,8 @@
  * Route : POST /api/v1/cron/subscription-renewal
  *
  * Déclenché automatiquement chaque jour à 8h00 (UTC) :
- * - Alerte les abonnements expirant dans 3 jours (Telegram)
- * - Soft-lock les abonnements expirés (is_soft_locked = true)
- * - Notifie le Super Admin via Telegram
+ * - Exécute les traitements de renouvellement et de statut configurés.
+ * - Aucun canal de notification externe n'est associé à cette route.
  *
  * Quand les opérateurs seront connectés, on ajoutera l'initiation
  * de paiement automatique dans ce même flux.

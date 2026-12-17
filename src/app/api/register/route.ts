@@ -3,43 +3,6 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { normalizeAccommodationType } from "@/lib/trouvetou/category";
 import { getCountryByNameOrCode } from "@/lib/countries";
-import {
-  escapeMarkdown,
-  getTelegramAdminUrl,
-  isTelegramConfigured,
-  sendTelegramMessage,
-} from "@/lib/telegram";
-
-// Alerte Telegram "nouvelle inscription" (fire-and-forget).
-async function notifyNewRegistration(payload: {
-  residenceName: string;
-  managerName: string;
-  country: string;
-  phone: string;
-  email: string;
-}) {
-  if (!isTelegramConfigured()) return;
-  try {
-    const adminUrl = getTelegramAdminUrl("https://app.sejoura.com/admin?next=/admin/sejour");
-    const text = [
-      "🎉 *Nouvelle résidence inscrite sur Séjoura !*",
-      "",
-      `🏢 *Résidence :* ${escapeMarkdown(payload.residenceName)}`,
-      `👤 *Gérant :* ${escapeMarkdown(payload.managerName)}`,
-      `🌍 *Pays :* ${escapeMarkdown(payload.country)}`,
-      `📱 *Téléphone :* ${escapeMarkdown(payload.phone)}`,
-      `📧 *Email :* ${escapeMarkdown(payload.email)}`,
-      "*Accès complet activé — aucun forfait.*",
-      "",
-      `🔗 [Voir sur le Dashboard Admin]( ${adminUrl} )`,
-    ].join("\n");
-    const sent = await sendTelegramMessage(text);
-    if (!sent) console.error("Telegram registration alert failed");
-  } catch (error) {
-    console.error("register telegram:", error);
-  }
-}
-
 export async function POST(request: Request) {
   try {
     const supabase = await createClient();
@@ -256,15 +219,6 @@ export async function POST(request: Request) {
     // 4. Profil applicatif
     const profileError = await upsertUserProfile(newTenantId);
     if (profileError) return profileError;
-
-    // 5. Alerte Telegram pour le Super Admin (nouvelle inscription)
-    await notifyNewRegistration({
-      residenceName,
-      managerName: fullName,
-      country: countryName,
-      phone,
-      email,
-    });
 
     return NextResponse.json({ success: true, tenantId: newTenantId, accommodationId: accommodationData.id });
   } catch (error) {

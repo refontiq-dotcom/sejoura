@@ -1,13 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { verifyWaveSignature } from "@/lib/wave";
-import {
-  escapeMarkdown,
-  getTelegramAdminUrl,
-  isTelegramConfigured,
-  sendTelegramMessage,
-} from "@/lib/telegram";
-import { formatFCFA, getPlanLabel } from "@/lib/utils";
 import { checkRateLimit, getRateLimitKey } from "@/lib/rate-limit";
 
 // Rate limit: max 30 requests per minute per IP to prevent DoS/spam on webhook endpoint
@@ -172,52 +165,6 @@ export async function POST(request: Request) {
 
   if (data?.duplicate) {
     return NextResponse.json({ received: true });
-  }
-
-  if (isTelegramConfigured()) {
-    try {
-      const tenantId = typeof data?.tenant_id === "string" ? data.tenant_id : "";
-      const subscriptionIdResult =
-        typeof data?.subscription_id === "string" ? data.subscription_id : "";
-
-      const { data: subscription } = await admin
-        .from("subscriptions")
-        .select("plan, tenant_id")
-        .eq("id", subscriptionIdResult)
-        .maybeSingle();
-
-      const { data: tenant } = tenantId
-        ? await admin
-            .from("tenants")
-            .select("company_name")
-            .eq("id", tenantId)
-            .maybeSingle()
-        : { data: null };
-
-      const plan = subscription?.plan;
-      const adminUrl = getTelegramAdminUrl(
-        "https://app.sejoura.com/admin?next=/admin/sejour"
-      );
-      const message = [
-        "💵 *Paiement Wave reçu — Sejoura*",
-        "",
-        `🏢 *Résidence :* ${escapeMarkdown(
-          tenant?.company_name || "Établissement inconnu"
-        )}`,
-        `📦 *Formule :* ${escapeMarkdown(
-          plan ? getPlanLabel(plan) : "Abonnement"
-        )}`,
-        `💰 *Montant :* ${formatFCFA(amount)}`,
-        "⏳ *Abonnement actif pour 30 jours*",
-        "",
-        `🔗 [Voir sur le Dashboard Admin](${adminUrl})`,
-      ].join("\n");
-
-      const sent = await sendTelegramMessage(message);
-      if (!sent) console.error("Telegram wave payment alert failed");
-    } catch (error) {
-      console.error("wave webhook telegram:", error);
-    }
   }
 
   return NextResponse.json({ received: true });

@@ -460,7 +460,7 @@ Le fichier [`.env.example`](.env.example) documente les variables d’environnem
 | Protection des API | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` |
 | Wave | `WAVE_API_KEY`, `WAVE_WEBHOOK_SECRET` |
 | TrouveTou | `TROUVETOU_SYNC_URL`, `TROUVETOU_ADS_URL`, `TROUVETOU_API_KEY` |
-| Notifications | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `CRON_SECRET` |
+| Tâches planifiées | `CRON_SECRET` (selon les routes protégées) |
 | Accès employés | `PIN_PEPPER` |
 | Médias Cloudflare R2 | Identifiants et paramètres du bucket R2, documentés dans le code de stockage |
 

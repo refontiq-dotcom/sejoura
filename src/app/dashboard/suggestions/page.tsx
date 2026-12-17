@@ -290,7 +290,7 @@ export default function SuggestionsPage() {
       const screenshotUrl = await uploadScreenshot();
       if (file && !screenshotUrl) return; // l'upload a échoué : on ne crée pas l'idée
 
-      const { data: inserted, error } = await supabase
+      const { error } = await supabase
         .from("feature_requests")
         .insert({
           tenant_id: tenantId,
@@ -300,19 +300,8 @@ export default function SuggestionsPage() {
           category,
           impact,
           screenshot_url: screenshotUrl,
-        })
-        .select("id")
-        .single();
+        });
       if (error) throw error;
-
-      // Alerte (fire-and-forget) : l'échec ne bloque jamais l'envoi
-      if (inserted?.id) {
-        fetch("/api/feature-requests/notify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: inserted.id }),
-        }).catch(() => {});
-      }
 
       toast.success("Merci ! Votre suggestion est envoyée 💌");
       resetForm();

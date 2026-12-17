@@ -10,7 +10,6 @@ Le découpage est désormais :
 
 - **Séjoura** : gestion opérationnelle des établissements et de leurs utilisateurs.
 - **Refontiq Control Center** : administration globale, supervision, métriques, alertes et opérations centralisées.
-- **Telegram** : canal d'alerte central relié au Control Center.
 
 ## Métriques
 
@@ -45,9 +44,6 @@ Toute administration globale doit donc passer par Refontiq Control Center.
 ```env
 CONTROL_CENTER_URL=https://refontiq-control-center.vercel.app
 METRICS_PUSH_SECRET=
-TELEGRAM_BOT_TOKEN=
-TELEGRAM_CHAT_ID=
-TELEGRAM_ADMIN_URL=https://refontiq-control-center.vercel.app/admin
 ```
 
 Aucune variable `SUPER_ADMIN_EMAIL` ou `SUPER_ADMIN_PASSWORD` n'est nécessaire dans Séjoura.

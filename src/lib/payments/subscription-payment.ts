@@ -31,7 +31,7 @@
  * [J-3] Cron → subscription_payment_intents (status: pending)
  *     → Appel API opérateur → Notification push sur téléphone gérant
  * [Gérant confirme] → Webhook opérateur → subscription renouvellée
- * [Échec/Timeout]   → Webhook → is_soft_locked = true → email/Telegram
+ * [Échec/Timeout]   → Webhook → is_soft_locked = true
  * ─────────────────────────────────────────────────────────────────────────
  */
 
