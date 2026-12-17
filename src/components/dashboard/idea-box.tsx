@@ -160,7 +160,7 @@ export function IdeaSubmissionModal({ open, onClose, initialCategory = "new_feat
       const screenshotUrl = await uploadScreenshot();
       if (file && !screenshotUrl) return; // l'upload a échoué : on ne crée pas l'idée
 
-      const { data: inserted, error } = await supabase
+      const { error } = await supabase
         .from("feature_requests")
         .insert({
           tenant_id: userData.tenant_id,
@@ -170,9 +170,7 @@ export function IdeaSubmissionModal({ open, onClose, initialCategory = "new_feat
           category,
           impact,
           screenshot_url: screenshotUrl,
-        })
-        .select("id")
-        .single();
+        });
       if (error) throw error;
 
       // Alerte WhatsApp (fire-and-forget) : l'échec ne bloque jamais l'envoi
