@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Publicités Séjoura → Trouvetou
 -- Campagnes créées par le gérant, payées via le flux manuel Wave
--- (Telegram + validation Super Admin), puis publiées sur Trouvetou.
+-- (validation par le Super Admin), puis publiées sur Trouvetou.
 -- ============================================================================
 
 -- ── 1. Table advertisements ─────────────────────────────────────────────────
