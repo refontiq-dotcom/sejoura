@@ -173,15 +173,6 @@ export function IdeaSubmissionModal({ open, onClose, initialCategory = "new_feat
         });
       if (error) throw error;
 
-      // Alerte WhatsApp (fire-and-forget) : l'échec ne bloque jamais l'envoi
-      if (inserted?.id) {
-        fetch("/api/feature-requests/notify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: inserted.id }),
-        }).catch(() => {});
-      }
-
       toast.success("Merci ! Votre suggestion est envoyée 💌");
       onClose();
     } catch (err) {
