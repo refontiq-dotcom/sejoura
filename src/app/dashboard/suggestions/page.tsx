@@ -303,15 +303,6 @@ export default function SuggestionsPage() {
         });
       if (error) throw error;
 
-      // Alerte (fire-and-forget) : l'échec ne bloque jamais l'envoi
-      if (inserted?.id) {
-        fetch("/api/feature-requests/notify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: inserted.id }),
-        }).catch(() => {});
-      }
-
       toast.success("Merci ! Votre suggestion est envoyée 💌");
       resetForm();
       setActiveTab("community");
